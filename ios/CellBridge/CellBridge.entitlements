@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 推送环境：开发期 development，发布 TestFlight/App Store 改为 production -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- 说明：VoIP 能力通过 Info.plist 的 UIBackgroundModes=voip 声明，
+	     无需额外的 entitlement key；aps-environment 由 Xcode 的 Push 能力自动管理 -->
+</dict>
+</plist>

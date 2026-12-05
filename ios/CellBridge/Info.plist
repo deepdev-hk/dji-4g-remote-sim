@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>CellBridge</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<!-- 通话需要麦克风权限 -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>CellBridge 需要使用麦克风进行通话，接打家中 SIM 卡的电话。</string>
+	<!-- 后台模式：voip（PushKit 来电唤醒）、audio（通话中音频）、remote-notification（普通推送） -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>voip</string>
+		<string>audio</string>
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>

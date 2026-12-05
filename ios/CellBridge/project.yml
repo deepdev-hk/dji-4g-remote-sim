@@ -1,0 +1,44 @@
+# CellBridge — XcodeGen 工程描述
+# 安装 XcodeGen：brew install xcodegen
+# 生成工程：cd ios/CellBridge && xcodegen generate
+# （不要手写 .xcodeproj，一律由此文件生成）
+
+name: CellBridge
+
+options:
+  bundleIdPrefix: com.example.cellbridge
+  deploymentTarget:
+    iOS: "17.0"   # SwiftData 需要 iOS 17+
+
+packages:
+  WebRTC:
+    url: https://github.com/stasel/WebRTC
+    version: 154.0.0   #  community 预编译 WebRTC.xcframework；如需升级改此处
+
+targets:
+  CellBridge:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      path: Info.plist
+    entitlements:
+      path: CellBridge.entitlements
+    dependencies:
+      - package: WebRTC
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.cellbridge.CellBridge
+        SWIFT_VERSION: "5.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+
+schemes:
+  CellBridge:
+    build:
+      targets:
+        CellBridge: all
+    run:
+      config: Debug

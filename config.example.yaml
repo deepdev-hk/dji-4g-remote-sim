@@ -1,0 +1,31 @@
+# 复制为 config.yaml 后修改
+device:
+  device_id: "home-gateway-01"      # 对 App 展示的不透明设备 ID（不要放 IMEI）
+  # 留空则按 USB VID:PID 自动发现；也可填 /dev/serial/by-id/... 稳定路径
+  serial_port: ""
+  baudrate: 115200
+
+modem:
+  # 已知 QDC507 系 USB ID，用于自动发现
+  usb_ids: ["2ca3:4006", "2c7c:0125"]
+
+sms:
+  dry_run: true          # true=只 CMGW 写存储不发出；验收通过后改为 false
+  delete_after_read: false
+
+call:
+  ring_merge_ms: 500     # RING/+CLIP 合并窗口
+  clcc_poll_interval: 1.0
+
+voicemail:
+  enabled: false
+  answer_after_sec: 20
+  max_greeting_sec: 30
+  max_message_sec: 180
+  silence_end_sec: 8
+
+signaling:
+  host: "127.0.0.1"
+  port: 8765
+  token: "CHANGE-ME"     # App 鉴权 token，生产环境用强随机值
+  # tls_cert / tls_key: 产品部署时启用 wss

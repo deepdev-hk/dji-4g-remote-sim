@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local config & runtime state — never commit real tokens or SIM data
+config.yaml
+.env
+*.db
+*.sqlite
+*.sqlite3
+gateway.db
+acceptance-report.md
+
+# Certificates / keys
+*.pem
+*.key
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+
+# iOS / Xcode
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+.build/
+*.xcworkspace
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
